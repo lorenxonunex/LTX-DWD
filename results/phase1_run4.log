@@ -1,0 +1,40 @@
+
+[Phase1-Train] Loading Phase1DiTTail (blocks 44..47, rank=32) + LTXDWDPureHead...
+[Phase1-Verify] Tail vs live LTXModel h_ref (lora_B=0): cosine=0.999685, rel_err=0.02511
+[Phase1-Train] Loading 14 Phase-1 samples into host RAM...
+/run/media/lorenzo/Storage4 500GB/FeymanField-standalone/vendor/feyman-engine/app/env/lib/python3.10/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/run/media/lorenzo/Storage4 500GB/FeymanField-standalone/vendor/feyman-engine/app/env/lib/python3.10/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+[Phase1-Init] Closed-form z_rgb_skip init L1=0.1300 (387 params, zero VAE)
+
+[Stage A - Warmup] Training LTXDWDPureHead on frozen h_ref for 8.0 min (PureHead=17.56M, NO VAE, NO TAELTX)...
+  [Warmup] step    1 (   0.9s) | L1=0.2317 LPIPS=0.6933 edge=0.4595 fft=0.0478 | VRAM=9.86GB
+  [Warmup] step  100 (  52.0s) | L1=0.1528 LPIPS=0.6852 edge=0.2355 fft=0.0351 | VRAM=10.00GB
+  [Warmup] step  200 ( 104.1s) | L1=0.1096 LPIPS=0.6743 edge=0.1709 fft=0.0207 | VRAM=10.00GB
+  [Warmup] step  300 ( 156.7s) | L1=0.1292 LPIPS=0.5749 edge=0.2479 fft=0.0235 | VRAM=10.00GB
+  [Warmup] step  400 ( 209.5s) | L1=0.0806 LPIPS=0.5272 edge=0.2382 fft=0.0361 | VRAM=10.00GB
+  [Warmup] step  500 ( 262.3s) | L1=0.1224 LPIPS=0.4670 edge=0.1881 fft=0.0194 | VRAM=10.00GB
+  [Warmup] step  600 ( 315.1s) | L1=0.1891 LPIPS=0.4396 edge=0.3885 fft=0.0378 | VRAM=10.00GB
+  [Warmup] step  700 ( 367.9s) | L1=0.2058 LPIPS=0.5274 edge=0.6094 fft=0.0742 | VRAM=10.00GB
+  [Warmup] step  800 ( 420.8s) | L1=0.1614 LPIPS=0.4300 edge=0.3771 fft=0.0398 | VRAM=10.00GB
+  [Warmup] step  900 ( 473.6s) | L1=0.2060 LPIPS=0.5048 edge=0.6025 fft=0.0722 | VRAM=10.00GB
+
+[Stage B - Phase 1 Joint] Unfreezing blocks[44..47] LoRA (lr=5.0e-05) + PureHead (lr=2.0e-04) for 16.0 min (grad_accum=2, EMA=0.995)...
+  [Phase1] step    1 (   1.9s) | loss=0.4980 L1=0.1665 LPIPS=0.4596 edge=0.4175 fft=0.0466 anc=0.0003 | VRAM=10.10GB
+  [Phase1] step   40 (  74.9s) | loss=0.5209 L1=0.1902 LPIPS=0.4427 edge=0.3929 fft=0.0339 anc=0.0002 | VRAM=10.32GB
+  [Phase1] step   80 ( 149.8s) | loss=0.4326 L1=0.1451 LPIPS=0.4236 edge=0.3010 fft=0.0275 anc=0.0002 | VRAM=10.32GB
+  [Phase1] step  120 ( 224.9s) | loss=0.2446 L1=0.0801 LPIPS=0.2992 edge=0.1144 fft=0.0134 anc=0.0004 | VRAM=10.32GB
+  [Phase1] step  160 ( 299.8s) | loss=0.3945 L1=0.1405 LPIPS=0.3795 edge=0.2514 fft=0.0234 anc=0.0013 | VRAM=10.32GB
+  [Phase1] step  200 ( 374.8s) | loss=0.3761 L1=0.1201 LPIPS=0.3702 edge=0.3028 fft=0.0335 anc=0.0014 | VRAM=10.32GB
+  [Phase1] step  240 ( 449.7s) | loss=0.4294 L1=0.1531 LPIPS=0.4090 edge=0.2615 fft=0.0216 anc=0.0018 | VRAM=10.32GB
+  [Phase1] step  280 ( 524.6s) | loss=0.3169 L1=0.1088 LPIPS=0.3437 edge=0.1315 fft=0.0105 anc=0.0046 | VRAM=10.32GB
+  [Phase1] step  320 ( 599.4s) | loss=0.4156 L1=0.1506 LPIPS=0.3872 edge=0.2445 fft=0.0206 anc=0.0022 | VRAM=10.32GB
+  [Phase1] step  360 ( 674.4s) | loss=0.3660 L1=0.1237 LPIPS=0.3787 edge=0.2516 fft=0.0286 anc=0.0033 | VRAM=10.32GB
+  [Phase1] step  400 ( 749.3s) | loss=0.4175 L1=0.1360 LPIPS=0.4119 edge=0.2964 fft=0.0289 anc=0.0039 | VRAM=10.32GB
+  [Phase1] step  440 ( 825.0s) | loss=0.2248 L1=0.0740 LPIPS=0.2672 edge=0.1128 fft=0.0129 anc=0.0029 | VRAM=10.32GB
+  [Phase1] step  480 ( 899.9s) | loss=0.3650 L1=0.1231 LPIPS=0.3769 edge=0.2375 fft=0.0261 anc=0.0034 | VRAM=10.32GB
+
+[Phase1-Train] DONE in 24.0 min (warmup=913 + joint=513 steps)! Saved -> /home/lorenzo/ltx-dwd-lab/checkpoints/ltx_dwd_phase1_lora_pure.safetensors
+
+=== Phase-1 Pipeline finished in 24.2 min ===

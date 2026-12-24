@@ -1,0 +1,26 @@
+# Strictly exclude all model weights, caches, and large video outputs
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.gguf
+*.onnx
+*.mp4
+*.avi
+*.mkv
+*.mov
+*.wav
+*.flac
+
+checkpoints/
+cache/
+cache_phase1/
+outputs/
+previews/
+logs/
+__pycache__/
+*.py[cod]
+.venv/
+env/
+.DS_Store

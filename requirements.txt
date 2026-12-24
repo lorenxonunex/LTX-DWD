@@ -1,0 +1,10 @@
+# Core web lab & training dependencies (on top of your PyTorch + LTX-2.5 + MMGP environment)
+fastapi>=0.115.0
+uvicorn>=0.30.0
+pydantic>=2.7.0
+safetensors>=0.4.3
+lpips>=0.1.4
+imageio-ffmpeg>=0.5.1
+pillow>=10.3.0
+numpy>=1.26.0
+matplotlib>=3.8.0
