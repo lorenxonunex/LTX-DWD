@@ -53,6 +53,20 @@ We built and benchmarked **four decoder-free architectures** directly on top of 
 
 > **Note:** Per repository policy, **no model checkpoints (`*.safetensors`, `*.pt`) or large video outputs (`*.mp4`) are included in this repo.** You must provide your own LTX-2.5 22B weights and runtime environment.
 
+### Model weights used
+
+The benchmark and training runs used these pretrained LTX files from the shared checkpoint directory:
+
+| Component | Exact checkpoint | Use in this project |
+|---|---|---|
+| LTX-2.5 Distilled DiT | `ltx-2.5-22b-distilled_diffusion_model_int8_convrot.safetensors` | Main video transformer used for generation and hidden-state capture. |
+| Gemma 4 text encoder | `gemma4-12b-ltx-v1/gemma4-12b-ltx-v1_int8_convrot.safetensors` | Prompt encoding for the LTX-2.5 runtime. |
+| Fast Conv Video VAE | `ltx-2.5-22b_video_vae_bf16.safetensors` | Native VAE baseline and Fast VAE calibration samples. |
+| NAD Diffusion Video VAE | `ltx-2.5-22b_diffusion_video_vae_bf16.safetensors` | High-detail teacher clips used for v2.5 and Phase-1 training. |
+| TAELTX 2.3 | `preview_decoders/taeltx2_3.safetensors` | Pretrained decoder trunk used by v2/v2.5; not used by v1 or Option 1. |
+
+The project-trained decoder checkpoints were `ltx_dwd_head_v1.safetensors` (legacy v1), `ltx_dwd_v2_refiner.safetensors` (v2/v2.5, the lab's default), and `ltx_dwd_phase1_lora_pure.safetensors` (Option 1). These files are generated locally and are excluded from Git; they are not bundled here.
+
 ### 1. Configure Paths via Environment Variables
 ```bash
 export LTX_DWD_ENGINE_APP="/path/to/ltx25-engine/app"
